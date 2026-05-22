@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二叉树可视化分析器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>二叉树可视化分析器</h1>
+    <p class="subtitle">层序输入 · 遍历分析 · 性质判断 · 路径查找</p>
+  </header>
+
+  <main class="container">
+    <section class="panel input-panel">
+      <h2>1. 创建二叉树</h2>
+      <p class="hint">使用层序序列，用 <code>null</code> 表示空节点。支持 JSON 数组或逗号分隔。</p>
+      <div class="input-row">
+        <textarea id="treeInput" rows="3" placeholder="[8, 4, 12, 2, 6, 10, 14, null, null, 5, 7]">[8, 4, 12, 2, 6, 10, 14, null, null, 5, 7]</textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btnBuild" class="btn primary">构建并分析</button>
+        <button type="button" id="btnExample" class="btn">加载示例</button>
+        <button type="button" id="btnClear" class="btn ghost">清空</button>
+      </div>
+      <div id="parseError" class="error-msg" hidden></div>
+    </section>
+
+    <section class="panel viz-panel" id="vizSection" hidden>
+      <h2>树形可视化</h2>
+      <div class="viz-wrap">
+        <pre id="treeAscii" class="tree-ascii"></pre>
+        <canvas id="treeCanvas" width="800" height="400"></canvas>
+      </div>
+    </section>
+
+    <div class="grid-2" id="resultSection" hidden>
+      <section class="panel">
+        <h2>2. 遍历结果</h2>
+        <table class="result-table">
+          <tbody id="traversalTable"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>3. 结构分析</h2>
+        <ul class="stat-list" id="structureStats"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>4. 性质判断</h2>
+        <ul class="prop-list" id="propertyList"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>5. 路径查找</h2>
+        <div class="path-search">
+          <label for="targetValue">目标节点值：</label>
+          <input type="text" id="targetValue" placeholder="例如 5">
+          <button type="button" id="btnSearch" class="btn primary">查找</button>
+        </div>
+        <div id="pathResult" class="path-result"></div>
+      </section>
+    </div>
+
+    <section class="panel tips-panel">
+      <h2>使用说明</h2>
+      <ul class="tips">
+        <li>示例输入对应作业中的标准二叉树（9 个节点，高度 4）。</li>
+        <li>遍历包含<strong>递归</strong>与<strong>非递归（栈）</strong>两种实现，结果应一致。</li>
+        <li>满二叉树：除叶节点外每个节点都有左右两个孩子，且所有叶在同一层。</li>
+        <li>完全二叉树：除最后一层外每层满，最后一层从左到右连续填充。</li>
+        <li>平衡二叉树：任意节点左右子树高度差不超过 1。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">数据结构课程作业 · 二叉树可视化分析器</footer>
+
+  <script src="js/tree.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
